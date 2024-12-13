@@ -1,0 +1,260 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2821
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 ## Question 1 Implement the Linear SVM\
+\
+\
+Assume in a binary classification problem, we need to predict a label $y\\in \\\{-1,+1\\\}$ for a feature vector $\\mathbf\{x\}=[x_0,x_1]^\\top$. In this section, we will learn a linear SVM classifier to solve this binary classification problem. The decision rule of the linear SVM classifier is defined as:\
+\
+$$\
+f(\\mathbf\{x\}; \\mathbf\{w\}, b)=\\begin\{cases\}\
++1, & \\text\{if \}\\mathbf\{w\}^T\\mathbf\{x\}+b\\geq 0, \\\\\
+-1, & \\text\{otherwise\}. \\\\\
+\\end\{cases\}\
+$$\
+\
+where $\\mathbf\{w\}=[w_0,w_1]^\\top$ is the weight vector, and $b$ is the bias scalar. Given a training dataset $S_\\text\{training\} = \\\{(\\mathbf\{x\}_i, y_i)\\\}, i=1,\\ldots,n\\\}$, we wish to optimize the SVM loss $\\mathcal\{L\}(\\mathbf w, b)$:\
+\
+$$\
+\\mathcal\{L\}(\\textbf\{w\}, b) = \\frac\{1\}\{2\}||\\textbf\{w\}||_2^2+C\\sum_\{i=1\}^\{n\} \\big(1-y_\{i\} (\\mathbf\{w\}^T \\mathbf\{x\}_\{i\} + b)\\big)_\{+\}\
+$$\
+\
+where $(z)_+ = \\max(0, z)$ is called the rectifier function and $C$ is a scalar constant.\
+\
+\
+In this problem, we attempt to obtain the optimal parameters $\\mathbf\{w\}^*$ and $b^*$ by using a standard gradient descent algorithm. Assume $a_i = 1-y_i(\\mathbf\{w\}^T \\mathbf\{x\}_i + b)$, the gradient for $\\mathbf w$ and the gradient for $b$ are shown as following:\
+\
+$$\
+\\frac\{\\partial \\mathcal\{L\}(\\mathbf\{w\},b)\}\{\\partial \\mathbf\{w\}\} = \\mathbf\{w\}-C\\sum_\{i=1\}^n \\mathbb\{1\}(a_i > 0) y_i\\mathbf\{x\}_i, \\quad\\quad\
+\\frac\{\\partial \\mathcal\{L\}(\\mathbf\{w\},b)\}\{\\partial b\} = -C\\sum_\{i=1\}^n \\mathbb\{1\}(a_i > 0) y_i.\
+$$\
+\
+where $\\mathbb\{1\}(z>0)$ is defined as:\
+\
+$$\
+\\mathbb\{1\}(z>0)=\\begin\{cases\}\
+1, & \\text\{if \} z > 0, \\\\\
+0, & \\text\{if \} z \\leq 0. \\\\\
+\\end\{cases\}\
+$$\
+\
+In reality, we typically tackle this problem in a matrix form: First, we represent data points as matrices $X=[\\mathbf\{x\}_1, \\mathbf\{x\}_2, \\ldots, \\mathbf\{x\}_n]^T$ and $Y=[y_1, y_2, \\ldots, y_n]^T$. Thus, the SVM loss $\\mathcal\{L\}(\\mathbf\{w\},b)$ can be formulated as:\
+$$\
+\\mathbf\{a\} = \\mathbf\{1\} - Y \\circ (X\\mathbf\{w\} + b\\mathbf\{1\})),  \\quad\\quad \\mathcal\{L\}(\\mathbf w, b)=\\frac\{1\}\{2\}\\mathbf\{w\}^T \\mathbf\{w\} + C\\mathbf\{1\}^T (\\mathbf\{a\})_+\
+$$\
+\
+where $\\mathbf\{1\} = [1,1,...,1]^T \\in \\mathbb\{R\}^n$ is a $n$-dimensional column vector, $\\mathbf\{a\}=[a_1,a_2,...,a_n]^T\\;\\in \\mathbb\{R\}^n$ is a $n$-dimensional column vector, $(\\cdot)_+$ is the element-wise rectifier function, and "$\\circ$" is an element-wise product operator. Similarly, we can have the gradient for $\\mathbf\{w\}$ and $b$ in the matrix form:\
+\
+$$\
+\\frac\{\\partial \\mathcal\{L\}(\\mathbf\{w\},b)\}\{\\partial \\mathbf\{w\}\} = \\mathbf\{w\} - C X^T (\\mathbb\{1\}(\\mathbf\{a\} > \\mathbf\{0\}) \\circ Y), ~~~\
+\\frac\{\\partial \\mathcal\{L\}(\\mathbf\{w\},b)\}\{\\partial b\} = - C\\mathbf\{1\}^T(\\mathbb\{1\}(\\mathbf\{a\} > \\mathbf\{0\}) \\circ Y)\
+$$\
+where $\\mathbb\{1\}(\\mathbf\{a\}>\\mathbf\{0\}) = [\\mathbb\{1\}(a_1 > 0), \\mathbb\{1\}(a_2 > 0), ..., \\mathbb\{1\}(a_n > 0)]^T$.\
+\
+After obtaining the linear SVM model with the optimal $\\mathbf\{w\}^*, b^*$ from gradient descent, we can use the decision rule to predict the label $f(\\mathbf\{x\}; \\mathbf\{w\}^*, b^*)\\in \\\{-1,+1\\\}$ of the feature vector $\\mathbf\{x\}$. The error $e_\\text\{training\}$ on the training set $S_\\text\{training\}=\\\{(\\mathbf\{x\}_i,y_i)\\\}$ is defined as:\
+$$\
+e_\\text\{training\} = \\frac\{1\}\{n\}\\sum_\{i=1\}^n\\mathbb\{1\}\\big(y_i \\neq f(\\mathbf\{x\}_i;\\mathbf\{w\}^*, b^*)\\big)\
+$$\
+\
+and we can define the test error $e_\\text\{test\}$ on the test set $S_\\text\{test\}$ in the same way.\
+\
+%config InlineBackend.figure_format = 'retina'\
+import numpy as np\
+import matplotlib.pyplot as plt\
+from sklearn import datasets\
+\
+### Load the modified Iris dataset\
+\
+# Iris dataset.\
+iris = datasets.load_iris()     # Load Iris dataset.\
+\
+X = iris.data                   # The shape of X is (150, 4), which means\
+                                # there are 150 data points, each data point\
+                                # has 4 features.\
+\
+# Here for convenience, we divide the 3 kinds of flowers into 2 groups:\
+#     Y = 0 (or False):  Setosa (original value 0) / Versicolor (original value 1)\
+#     Y = 1 (or True):   Virginica (original value 2)\
+\
+# Thus we use (iris.target > 1.5) to divide the targets into 2 groups.\
+# This line of code will assign:\
+#    Y[i] = True  (which is equivalent to 1) if iris.target[k]  > 1.5 (Virginica)\
+#    Y[i] = False (which is equivalent to 0) if iris.target[k] <= 1.5 (Setosa / Versicolor)\
+\
+Y = (iris.target > 1.5).reshape(-1,1).astype(float) # The shape of Y is (150, 1), which means\
+                                # there are 150 data points, each data point\
+                                # has 1 target value.\
+Y[Y==0] = -1\
+\
+X_and_Y = np.hstack((X, Y))     # Stack them together for shuffling.\
+np.random.seed(1)               # Set the random seed.\
+np.random.shuffle(X_and_Y)      # Shuffle the data points in X_and_Y array\
+\
+print(X.shape)\
+print(Y.shape)\
+print(X_and_Y[0])               # The result should be always: [ 5.8  4.   1.2  0.2  -1. ]\
+\
+# Divide the data points into training set and test set.\
+X_shuffled = X_and_Y[:,:4]\
+Y_shuffled = X_and_Y[:,4]\
+\
+\
+X_train = X_shuffled[:100][:,[3,1]] # Shape: (100,2)\
+X_train = np.delete(X_train, 42, axis=0) # Remove a point for separability.\
+Y_train = Y_shuffled[:100]          # Shape: (100,)\
+Y_train = np.delete(Y_train, 42, axis=0) # Remove a point for separability.\
+X_test = X_shuffled[100:][:,[3,1]]  # Shape: (50,2)\
+Y_test = Y_shuffled[100:]           # Shape: (50,)\
+print(X_train.shape)\
+print(Y_train.shape)\
+print(X_test.shape)\
+print(Y_test.shape)\
+\
+### Visualization\
+\
+def vis(X, Y, W=None, b=None):\
+    indices_neg1 = (Y == -1).nonzero()[0]\
+    indices_pos1 = (Y == 1).nonzero()[0]\
+    plt.scatter(X[:,0][indices_neg1], X[:,1][indices_neg1],\
+                c='blue', label='class -1')\
+    plt.scatter(X[:,0][indices_pos1], X[:,1][indices_pos1],\
+                c='red', label='class 1')\
+    plt.legend()\
+    plt.xlabel('$x_0$')\
+    plt.ylabel('$x_1$')\
+\
+    if W is not None:\
+        # w0x0+w1x1+b=0 => x1=-w0x0/w1-b/w1\
+        w0 = W[0]\
+        w1 = W[1]\
+        temp = -w1*np.array([X[:,1].min(), X[:,1].max()])/w0-b/w0\
+        x0_min = max(temp.min(), X[:,0].min())\
+        x0_max = min(temp.max(), X[:,1].max())\
+        x0 = np.linspace(x0_min,x0_max,100)\
+        x1 = -w0*x0/w1-b/w1\
+        plt.plot(x0,x1,color='black')\
+\
+    plt.show()\
+\
+# Visualize training set.\
+vis(X_train, Y_train)\
+\
+### Linear SVM Using Gradient Descent\
+\
+In this problem, we would like to use the gradient descent to calculate the parameters $\\mathbf\{w\},b$ for a linear SVM model.\
+If we have the loss function $\\mathcal\{L\}(\\mathbf\{w\},b)$, then a typical gradient descent algorithm contains the following steps:\
+\
+**Step 1**. Initialize the parameters $\\mathbf\{w\}$, $b$.\
+\
+for i = 1 to #iterations:\
+\
+- **Step 2**. Compute the partial derivatives $\\frac\{\\partial \\mathcal\{L\}(\\mathbf\{w\},b)\}\{\\partial \\mathbf\{w\}\}$, $\\frac\{\\partial \\mathcal\{L\}(\\mathbf\{w\},b)\}\{\\partial b\}$.\
+\
+- **Step 3**. Update the parameters\
+$$\\mathbf\{w\} \\leftarrow \\mathbf\{w\} - \\eta \\frac\{\\partial \\mathcal\{L\}(\\mathbf\{w\}, b)\}\{\\partial \\mathbf\{w\}\}, \\quad\\quad b \\leftarrow b - \\eta \\frac\{\\partial \\mathcal\{L\}(\\mathbf\{w\},b)\}\{\\partial b\}$$\
+where $\\eta$ is the learning rate.\
+\
+Note that in the code, we use `W` and `b` to represent the weight vector $\\mathbf\{w\}$ and bias scalar $b$.In this problem, we would like to use the gradient descent to calculate the parameters $\\mathbf\{w\},b$ for a linear SVM model.\
+If we have the loss function $\\mathcal\{L\}(\\mathbf\{w\},b)$, then a typical gradient descent algorithm contains the following steps:\
+\
+**Step 1**. Initialize the parameters $\\mathbf\{w\}$, $b$.\
+\
+for i = 1 to #iterations:\
+\
+- **Step 2**. Compute the partial derivatives $\\frac\{\\partial \\mathcal\{L\}(\\mathbf\{w\},b)\}\{\\partial \\mathbf\{w\}\}$, $\\frac\{\\partial \\mathcal\{L\}(\\mathbf\{w\},b)\}\{\\partial b\}$.\
+\
+- **Step 3**. Update the parameters\
+$$\\mathbf\{w\} \\leftarrow \\mathbf\{w\} - \\eta \\frac\{\\partial \\mathcal\{L\}(\\mathbf\{w\}, b)\}\{\\partial \\mathbf\{w\}\}, \\quad\\quad b \\leftarrow b - \\eta \\frac\{\\partial \\mathcal\{L\}(\\mathbf\{w\},b)\}\{\\partial b\}$$\
+where $\\eta$ is the learning rate.\
+\
+Note that in the code, we use `W` and `b` to represent the weight vector $\\mathbf\{w\}$ and bias scalar $b$.\
+\
+_Points:_ 10\
+\
+# Judge function: 1(a != b). It supports scalar, vector and matrix.\
+def judge_1(a, b):\
+    return np.array(a != b).astype(np.float32)\
+\
+# Judge function: 1(z > 0). It supports scalar, vector and matrix.\
+def judge_2(z):\
+    return np.array(z > 0).astype(np.float32)\
+\
+# Rectifier function: (z)_+ = max(0, z). It supports scalar, vector and matrix.\
+def rectifier(z):\
+    return np.clip(z, a_min=0, a_max=None)\
+\
+# Linear SVM classifier.\
+def f_linear_svm(x, W, b):\
+    # x should be a 2-dimensional vector,\
+    # W should be a 2-dimensional vector,\
+    # b should be a scalar.\
+    # you should return a scalar which is -1 or 1.\
+    ...\
+\
+# Calculate error given feature vectors X and labels Y.\
+def calc_error(X, Y, W, b):\
+    ...\
+\
+# Gradient of L(W, b) with respect to W and b.\
+def grad_L_W_b(X, Y, W, b, C):\
+    ...\
+    return grad_W, grad_b\
+\
+grad_L_W_b(X_train, Y_train, [2, 3], 4, 2)\
+\
+# Loss L(W, b).\
+def L_W_b(X, Y, W, b, C):\
+    ...\
+\
+L_W_b(X_train, Y_train, [2, 3], 4, 2)\
+\
+# Some settings.\
+learning_rate = 0.0001\
+iterations    = 10000\
+losses = []\
+\
+# Gradient descent algorithm for linear SVM classifier.\
+# Step 1. Initialize the parameters W, b.\
+W = np.zeros(2)\
+b = 0\
+C = 1000\
+\
+for i in range(iterations):\
+    # Step 2. Compute the partial derivatives.\
+    grad_W, grad_b = grad_L_W_b(X_train, Y_train, W, b, C)\
+    # Step 3. Update the parameters.\
+    W = ...\
+    b = ...\
+\
+    # Track the training losses.\
+    losses.append(L_W_b(X_train, Y_train, W, b, C))\
+\
+losses\
+\
+grader.check("Q1_1")\
+\
+<!-- BEGIN QUESTION -->\
+\
+### Visualize the results\
+\
+Please complete the following codes to visualize the decision boundary of the perceptron model. You may use the `vis` function defined above.\
+\
+Also, please plot the training error curve with respect to the number of iterations.\
+\
+You should only insert your code in the `...` part.\
+\
+_Points:_ 4\
+\
+# Show decision boundary, training error and test error.\
+print('Decision boundary: \{:.3f\}x0+\{:.3f\}x1+\{:.3f\}=0'.format(W[0],W[1],b))\
+...\
+print('Training error: \{\}'.format(calc_error(X_train, Y_train, W, b)))\
+...\
+print('Test error: \{\}'.format(calc_error(X_test, Y_test, W, b)))\
+\
+# Plot training loss curve.\
+...}

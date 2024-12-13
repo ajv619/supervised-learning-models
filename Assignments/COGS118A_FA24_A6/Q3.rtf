@@ -1,0 +1,51 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2821
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!-- END QUESTION -->\
+\
+# Question 3 Cross Validation\
+\
+Given a training dataset $S_\\text\{training\} = \\\{(x_i, y_i)\\\}, i=1,\\ldots,6\\\}$ where $x_i \\in \\mathbb\{R\}$ is the feature scalar and $y_i \\in \\\{-1, +1\\\}$ is the corresponding label. The data points in the dataset $S_\\text\{training\}$ are given below:\
+$$(x_1, y_1) = (2, -1), \\quad (x_2, y_2) = (7, -1), \\quad (x_3, y_3) = (4, +1),$$\
+$$(x_4, y_4) = (1, -1), \\quad (x_5, y_5) = (3, +1), \\quad (x_6, y_6) = (6, +1).$$\
+\
+Suppose you are training a linear classifier $f(x;a,b) = \\text\{sign\}(ax + b)$ with 2-fold cross-validation where $\\text\{sign\}(z)$ is defined as:\
+$$\
+\\text\{sign\}(z) = \\left\\\{\
+             \\begin\{array\}\{cl\}\
+              1,  & z \\geq 0 \\\\\
+             -1,  & z < 0.\
+             \\end\{array\}  \
+        \\right. \\nonumber\
+$$\
+\
+- You have split the dataset $S_\\text\{training\}$ into:\
+$$S_1 = \\\{(x_1, y_1), (x_2, y_2), (x_3, y_3)\\\}$$\
+$$S_2 = \\\{(x_4, y_4), (x_5, y_5), (x_6, y_6)\\\}$$\
+\
+- After training the classifier $f(x;a,b)$ on $S_1$, you have obtained the parameters $a_1 = -1, b_1 = 5$ and then try to validate the classifier on $S_2$.\
+\
+- After training the classifier $f(x;a,b)$ on $S_2$, you have obtained the parameters $a_2 = 2, b_2 = -3$ and then try to validate the classifier on $S_1$.\
+\
+\
+Please finish the tasks below:\
+\
+1. Calculate the **average training error** in the 2-fold cross-validation.\
+    \
+    **Note:** The definition of average training error is the mean of the error of classifier $f(x; a_1, b_1)$ on $S_1$ and the error of classifier $f(x; a_2, b_2)$ on $S_2$.\
+    \
+2. Calculate the **average validation error** (i.e. the cross-validation error) in the 2-fold cross-validation.\
+\
+\
+\
+\
+\
+_Points:_ 6\
+\
+AVG_TRAINING_ERROR = ...\
+AVG_VAL_ERROR = ...\
+}

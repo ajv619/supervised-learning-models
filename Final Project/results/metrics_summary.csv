@@ -1,0 +1,61 @@
+Dataset,Classifier,Train/Test Split,Best Params,Metric
+breast_cancer,SVM,20/80,"{'C': 0.1, 'kernel': 'linear'}",0.7360465116279069
+breast_cancer,RandomForest,20/80,"{'max_depth': 10, 'n_estimators': 50}",0.7132558139534882
+breast_cancer,DecisionTree,20/80,{'max_depth': 10},0.6292134831460674
+breast_cancer,NeuralNet,20/80,"{'alpha': 0.001, 'hidden_layer_sizes': (50,)}",0.4967947747439375
+breast_cancer,LogisticRegression,20/80,{'C': 10},0.7237209302325581
+breast_cancer,SVM,50/50,"{'C': 0.1, 'kernel': 'linear'}",0.6863095238095238
+breast_cancer,RandomForest,50/50,"{'max_depth': 20, 'n_estimators': 50}",0.7761904761904762
+breast_cancer,DecisionTree,50/50,{'max_depth': 5},0.631578947368421
+breast_cancer,NeuralNet,50/50,"{'alpha': 0.0001, 'hidden_layer_sizes': (100, 50)}",0.7852389708955334
+breast_cancer,LogisticRegression,50/50,{'C': 10},0.705952380952381
+breast_cancer,SVM,80/20,"{'C': 0.1, 'kernel': 'linear'}",0.9236111111111112
+breast_cancer,RandomForest,80/20,"{'max_depth': None, 'n_estimators': 100}",0.9166666666666666
+breast_cancer,DecisionTree,80/20,{'max_depth': 10},0.5833333333333334
+breast_cancer,NeuralNet,80/20,"{'alpha': 0.001, 'hidden_layer_sizes': (100, 50)}",0.7718344155844156
+breast_cancer,LogisticRegression,80/20,{'C': 10},0.951388888888889
+tic_tac_toe,SVM,20/80,"{'C': 1, 'kernel': 'linear'}",0.9769558627106689
+tic_tac_toe,RandomForest,20/80,"{'max_depth': 20, 'n_estimators': 100}",0.929059174883316
+tic_tac_toe,DecisionTree,20/80,{'max_depth': 10},0.8852140077821011
+tic_tac_toe,NeuralNet,20/80,"{'alpha': 0.0001, 'hidden_layer_sizes': (100, 50)}",0.7104812254504533
+tic_tac_toe,LogisticRegression,20/80,{'C': 10},0.9916182672249486
+tic_tac_toe,SVM,50/50,"{'C': 10, 'kernel': 'rbf'}",0.9988184079601989
+tic_tac_toe,RandomForest,50/50,"{'max_depth': 20, 'n_estimators': 200}",0.9957815091210613
+tic_tac_toe,DecisionTree,50/50,{'max_depth': 20},0.96996996996997
+tic_tac_toe,NeuralNet,50/50,"{'alpha': 0.0001, 'hidden_layer_sizes': (100, 50)}",0.9822776922106216
+tic_tac_toe,LogisticRegression,50/50,{'C': 10},0.9955431177446104
+tic_tac_toe,SVM,80/20,"{'C': 10, 'kernel': 'rbf'}",1.0
+tic_tac_toe,RandomForest,80/20,"{'max_depth': None, 'n_estimators': 200}",0.9997611940298508
+tic_tac_toe,DecisionTree,80/20,{'max_depth': 10},0.9721115537848606
+tic_tac_toe,NeuralNet,80/20,"{'alpha': 0.001, 'hidden_layer_sizes': (100, 50)}",0.9925250985586157
+tic_tac_toe,LogisticRegression,80/20,{'C': 10},0.9959402985074627
+wine,SVM,20/80,"{'C': 0.1, 'kernel': 'rbf'}",0.9853070175438596
+wine,RandomForest,20/80,"{'max_depth': None, 'n_estimators': 100}",0.992982456140351
+wine,DecisionTree,20/80,{'max_depth': 5},0.8666666666666667
+wine,NeuralNet,20/80,"{'alpha': 0.001, 'hidden_layer_sizes': (100, 50)}",0.2042804766612425
+wine,LogisticRegression,20/80,{'C': 0.1},0.9910087719298246
+wine,SVM,50/50,"{'C': 0.1, 'kernel': 'linear'}",0.9908008658008658
+wine,RandomForest,50/50,"{'max_depth': None, 'n_estimators': 50}",0.9981060606060606
+wine,DecisionTree,50/50,{'max_depth': 10},0.8918918918918919
+wine,NeuralNet,50/50,"{'alpha': 0.001, 'hidden_layer_sizes': (100, 50)}",0.9522892580890463
+wine,LogisticRegression,50/50,{'C': 0.1},0.9962121212121212
+wine,SVM,80/20,"{'C': 1, 'kernel': 'linear'}",1.0
+wine,RandomForest,80/20,"{'max_depth': None, 'n_estimators': 50}",1.0
+wine,DecisionTree,80/20,{'max_depth': 20},0.9032258064516129
+wine,NeuralNet,80/20,"{'alpha': 0.001, 'hidden_layer_sizes': (100, 50)}",0.9910714285714285
+wine,LogisticRegression,80/20,{'C': 0.1},1.0
+tae,SVM,20/80,"{'C': 10, 'kernel': 'linear'}",0.6645569620253164
+tae,RandomForest,20/80,"{'max_depth': 20, 'n_estimators': 50}",0.6714888487040385
+tae,DecisionTree,20/80,{'max_depth': 5},0.4878048780487805
+tae,NeuralNet,20/80,"{'alpha': 0.0001, 'hidden_layer_sizes': (100,)}",0.272169486708811
+tae,LogisticRegression,20/80,{'C': 10},0.6928872814948764
+tae,SVM,50/50,"{'C': 10, 'kernel': 'linear'}",0.7123991195891416
+tae,RandomForest,50/50,"{'max_depth': 10, 'n_estimators': 200}",0.7116654438738078
+tae,DecisionTree,50/50,{'max_depth': 20},0.5245901639344263
+tae,NeuralNet,50/50,"{'alpha': 0.001, 'hidden_layer_sizes': (100,)}",0.47289068224246394
+tae,LogisticRegression,50/50,{'C': 10},0.735876742479824
+tae,SVM,80/20,"{'C': 10, 'kernel': 'linear'}",0.740909090909091
+tae,RandomForest,80/20,"{'max_depth': None, 'n_estimators': 200}",0.8659090909090909
+tae,DecisionTree,80/20,{'max_depth': 20},0.7272727272727273
+tae,NeuralNet,80/20,"{'alpha': 0.0001, 'hidden_layer_sizes': (100, 50)}",0.41690302963030235
+tae,LogisticRegression,80/20,{'C': 1},0.7636363636363636

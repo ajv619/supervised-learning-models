@@ -1,0 +1,115 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2821
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!-- BEGIN QUESTION -->\
+\
+# Question 4 SVM with the RBF Kernel (Bonus)\
+\
+In this problem, you are required to solve the same binary classification problem from Question 3 using `scikit-learn`. However, you need to use the SVM with the radial basis function (RBF) kernel to conduct the binary classification in this question.\
+\
+- Load the training set $S_\\text\{training\}$ and the test set $S_\\text\{test\}$: In the code, we use `X_train` and `Y_train` to represent the feature vectors and the labels of the training set $S_\\text\{training\}$ respectively. Similarly, we use `X_test` and `Y_test` for the test set $S_\\text\{test\}$.\
+\
+- Train the SVM classifier using a RBF kernel: For the SVM with the RBF kernel, there are two hyper-parameters, $C$ and $\\gamma$, to control the model. We train the SVM classifier on the training set $S_\\text\{training\}$ with each combination of $C$ and $\\gamma$ from the list below and calculate its training error $e_\\text\{training\}$:\
+$$C \\in \\\{1, 10, 100, 1000, 10000\\\}, \\quad\\quad \\gamma \\in \\\{10^\{-6\}, 10^\{-5\}, 10^\{-4\}, 10^\{-3\}, 10^\{-2\}\\\}$$\
+\
+We aim to obtain the best hyper-parameters $(C^*, \\gamma^*)$ corresponding to the minimum \\textbf\{training error\} $e_\\text\{training\}^*$ among all combinations of $C\\text\{s\}$ and $\\gamma\\text\{s\}$ listed above.\
+\
+- Use the trained classifier corresponding to the best hyper-parameters $(C^*, \\gamma^*)$ to calculate the test error $e_\\text\{test\}$ on test set $S_\\text\{test\}$.   \
+\
+Please write the code and provide a heatmap of training errors corresponding to all combinations of $(C, \\gamma)$.\
+\
+\
+%config InlineBackend.figure_format = 'retina'\
+import numpy as np\
+import matplotlib.pyplot as plt\
+from sklearn import datasets\
+from sklearn import svm\
+from sklearn.metrics import accuracy_score\
+import seaborn as sns\
+\
+### Load the modified Iris dataset\
+\
+# Iris dataset.\
+iris = datasets.load_iris()     # Load Iris dataset.\
+\
+X = iris.data                   # The shape of X is (150, 4), which means\
+                                # there are 150 data points, each data point\
+                                # has 4 features.\
+\
+# Here for convenience, we divide the 3 kinds of flowers into 2 groups:\
+#     Y = 0 (or False):  Setosa (original value 0) / Versicolor (original value 1)\
+#     Y = 1 (or True):   Virginica (original value 2)\
+\
+# Thus we use (iris.target > 1.5) to divide the targets into 2 groups.\
+# This line of code will assign:\
+#    Y[i] = True  (which is equivalent to 1) if iris.target[k]  > 1.5 (Virginica)\
+#    Y[i] = False (which is equivalent to 0) if iris.target[k] <= 1.5 (Setosa / Versicolor)\
+\
+Y = (iris.target > 1.5).reshape(-1,1).astype(float) # The shape of Y is (150, 1), which means\
+                                # there are 150 data points, each data point\
+                                # has 1 target value.\
+Y[Y==0] = -1\
+\
+X_and_Y = np.hstack((X, Y))     # Stack them together for shuffling.\
+np.random.seed(1)               # Set the random seed.\
+np.random.shuffle(X_and_Y)      # Shuffle the data points in X_and_Y array\
+\
+print(X.shape)\
+print(Y.shape)\
+print(X_and_Y[0])               # The result should be always: [ 5.8  4.   1.2  0.2  -1. ]\
+\
+# Divide the data points into training set and test set.\
+X_shuffled = X_and_Y[:,:4]\
+Y_shuffled = X_and_Y[:,4]\
+\
+\
+X_train = X_shuffled[:100][:,[3,1]] # Shape: (100,2)\
+X_train = np.delete(X_train, 42, axis=0) # Remove a point for separability.\
+Y_train = Y_shuffled[:100]          # Shape: (100,)\
+Y_train = np.delete(Y_train, 42, axis=0) # Remove a point for separability.\
+X_test = X_shuffled[100:][:,[3,1]]  # Shape: (50,2)\
+Y_test = Y_shuffled[100:]           # Shape: (50,)\
+print(X_train.shape)\
+print(Y_train.shape)\
+print(X_test.shape)\
+print(Y_test.shape)\
+\
+### SVM with RBF Using Scikit-Learn\
+\
+_Points:_ 8\
+\
+# Calculate error given feature vectors X and labels Y.\
+def calc_error(X, Y, classifier):\
+    Y_pred = classifier.predict(X)\
+    e = 1 - accuracy_score(Y, Y_pred)\
+    return e\
+\
+\
+# Draw the heatmap of training errors.\
+def draw_heatmap(training_errors, gamma_list, C_list):\
+    # training_errors: A NumPy array with the shape (len(C_list), len(gamma_list))\
+    # gamma_list: List of gamma(s).\
+    # C_list: List of C(s).\
+    plt.figure(figsize = (5,4))\
+    ax = sns.heatmap(training_errors, annot=True, fmt='.3f',\
+                     xticklabels=gamma_list, yticklabels=C_list)\
+    ax.collections[0].colorbar.set_label("error")\
+    ax.set(xlabel = r'$\\gamma$', ylabel=r'$C$')\
+    plt.title(r'Training error w.r.t $C$ and $\\gamma$')\
+    plt.show()\
+\
+C_list = [1, 10, 100, 1000, 10000]\
+gamma_list = [1e-6, 1e-5, 1e-4, 1e-3,1e-2]\
+\
+# An example of using draw_heatmap().\
+#    errors = np.random.random((len(C_list), len(gamma_list)))\
+#    draw_heatmap(errors, gamma_list, C_list)\
+#  ......  Hint: You may use svm.SVC().\
+\
+...\
+\
+}
